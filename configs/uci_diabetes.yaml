@@ -1,0 +1,25 @@
+# External-validity dataset: UCI Diabetes 130-US hospitals (open).
+dataset: uci_diabetes
+data_path: "/Users/solalzana/Downloads/data/dataset/diabetic_data.csv"
+output_dir: results/uci_diabetes
+families: [aim, mst, dpctgan, patectgan, dp_tvae, independent]
+epsilons: [0.5, 1, 2, 4, 8, "inf"]
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+test_size: 0.3
+downstream_model: gbm
+preprocessor_eps_fraction: 0.1
+# eps=inf proxy for the snsynth marginal/GAN families. The thesis convention is
+# 1e6, but the installed OpenDP overflows (inf_exp) at 1e6 for aim/mst. 1000 is
+# well below that threshold, still non-private (Laplace scale ~1e-3, negligible
+# vs marginal counts over ~49k rows), and keeps AIM's budget-adaptive round
+# count tractable (AIM slows sharply as eps grows). exact-inf families
+# (independent, dp_tvae) ignore this.
+eps_inf_proxy: 1000
+focal_attribute: race
+focal_group: AfricanAmerican
+generator_params:
+  dp_tvae: {epochs: 100, batch_size: 256}
+mitigation:
+  families: [aim, dp_tvae]
+  epsilons: [1, 4]
+  strategies: [baseline, oversample, conditional, rebalance]

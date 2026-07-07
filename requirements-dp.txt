@@ -1,0 +1,10 @@
+# DP generator backends. Install AFTER requirements.txt:
+#   pip install -r requirements.txt -r requirements-dp.txt
+#
+# Pins matter here: the smartnoise-synth fit() signature and its
+# preprocessor budget accounting are version-dependent. After installing,
+# run the tripwire test before any real sweep:
+#   pytest tests/test_snsynth_budget.py -q
+torch>=2.0
+opacus>=1.4
+smartnoise-synth>=1.0.4

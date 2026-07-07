@@ -1,0 +1,36 @@
+# Full experimental grid (thesis §5.4). This is the MIMIC-IV v3.1 primary
+# configuration; compute-heavy (see README compute notes before launching).
+dataset: mimic_iv
+data_path: /path/to/mimic-iv-3.1        # root containing hosp/ and icu/
+output_dir: results/mimic_iv
+families: [aim, mst, dpctgan, patectgan, dp_tvae, independent]
+epsilons: [0.5, 1, 2, 4, 8, "inf"]
+# ~17 seeds x 6 epsilons ~= 100 synthetic datasets per family, per protocol.
+seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+test_size: 0.3
+downstream_model: gbm
+preprocessor_eps_fraction: 0.1
+# Same deviation as configs/uci_diabetes.yaml: the installed OpenDP overflows
+# (inf_exp) at the 1e6 proxy for aim/mst, killing their eps=inf baseline.
+# 1000 is verified safe and still non-private; note it in the thesis.
+eps_inf_proxy: 1000
+focal_attribute: race
+focal_group: Black
+generator_params:
+  dp_tvae:
+    latent_dim: 32
+    hidden_dim: 128
+    epochs: 100
+    batch_size: 256
+  dpctgan:
+    synth_kwargs: {epochs: 150}
+  patectgan:
+    synth_kwargs: {epochs: 150}
+  dpsgd_direct:
+    hidden: 64
+    epochs: 60
+mitigation:
+  families: [aim, dp_tvae]
+  epsilons: [1, 4]
+  strategies: [baseline, oversample, conditional, rebalance]
+  target_share: null   # default: min(2x real share, 0.5)

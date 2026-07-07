@@ -1,0 +1,10 @@
+# Core: everything except the torch-backed generator families.
+# The sweep runs end-to-end with these alone using the 'independent'
+# family (smoke config); all metrics, aggregation and plotting are here.
+pandas>=2.2
+numpy>=1.26
+scikit-learn>=1.4
+scipy>=1.12
+matplotlib>=3.8
+PyYAML>=6.0
+pytest>=8.0

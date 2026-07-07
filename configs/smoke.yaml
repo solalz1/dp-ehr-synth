@@ -1,0 +1,17 @@
+# Fast end-to-end pipeline check on the synthetic toy dataset.
+# Runs in ~1-2 minutes on a laptop with only the core requirements installed.
+dataset: toy
+data_path: null
+output_dir: results/smoke
+families: [independent]
+epsilons: [1, 8, "inf"]
+seeds: [0, 1]
+test_size: 0.3
+downstream_model: gbm
+focal_attribute: race
+focal_group: Black
+generator_params: {}
+mitigation:
+  families: [independent]
+  epsilons: [1]
+  strategies: [baseline, oversample, conditional, rebalance]

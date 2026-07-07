@@ -1,0 +1,14 @@
+# Open reproducibility twin: MIMIC-IV demo (100 patients). Same pipeline,
+# no credentialing. NOT powered for inference; plumbing verification only.
+dataset: mimic_demo
+data_path: /path/to/mimic-iv-clinical-database-demo-2.2
+output_dir: results/mimic_demo
+families: [independent, aim, dp_tvae]
+epsilons: [1, 8, "inf"]
+seeds: [0, 1, 2]
+test_size: 0.3
+downstream_model: logreg   # 100 patients; GBM would overfit noise
+focal_attribute: race
+focal_group: Black
+generator_params:
+  dp_tvae: {epochs: 50, batch_size: 32}
